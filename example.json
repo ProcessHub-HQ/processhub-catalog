@@ -35,17 +35,17 @@
           "default": "7070"
         },
         {
-          "key": "dataDir",
-          "label": "Data folder",
+          "key": "workspace",
+          "label": "Workspace folder",
           "type": "directory",
-          "default": "{{dataDir}}"
+          "default": "{{dataDir}}/workspace"
         }
       ],
       "service": {
         "name": "Acme CLI",
         "description": "Local Acme developer service.",
         "executable": "{{bin}}",
-        "arguments": ["serve", "--port", "{{port}}", "--data-dir", "{{dataDir}}"],
+        "arguments": ["serve", "--port", "{{port}}", "--data-dir", "{{workspace}}"],
         "healthCheckType": "http",
         "healthTarget": "http://127.0.0.1:{{port}}/health",
         "healthExpectedStatus": 200,
