@@ -18,8 +18,11 @@
       },
       "windows": {
         "install": {
-          "type": "manual",
-          "command": "Download Meilisearch for Windows from the releases page"
+          "type": "download",
+          "url": "https://github.com/meilisearch/meilisearch/releases/download/v1.59.0/meilisearch-windows-amd64.exe",
+          "archive": "none",
+          "binary": "meilisearch-windows-amd64.exe",
+          "binPath": "{{binDir}}/meilisearch.exe"
         }
       }
     },
@@ -69,14 +72,11 @@
     "platforms": {
       "macos": {
         "install": {
-          "type": "manual",
-          "command": "Download typesense-server for macOS from the releases page"
-        }
-      },
-      "windows": {
-        "install": {
-          "type": "manual",
-          "command": "Run typesense-server through WSL or Docker on Windows"
+          "type": "download",
+          "url": "https://dl.typesense.org/releases/30.2/typesense-server-30.2-darwin-{{arch}}.tar.gz",
+          "archive": "tar.gz",
+          "binary": "typesense-server",
+          "binPath": "{{binDir}}/typesense-server"
         }
       }
     },

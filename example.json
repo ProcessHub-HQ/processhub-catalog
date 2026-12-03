@@ -4,22 +4,34 @@
     {
       "id": "acme-cli",
       "name": "Acme CLI",
-      "summary": "Cross-platform CLI installed with Homebrew or winget.",
+      "summary": "Cross-platform CLI installed with Homebrew or winget, then initialized.",
       "category": "Developer Tools",
-      "tags": ["cli", "brew", "winget"],
+      "tags": ["cli", "brew", "winget", "setup"],
       "homepage": "https://example.com/acme-cli",
       "icon": "icons/example.svg",
       "platforms": {
         "macos": {
           "install": {
             "type": "brew",
-            "package": "acme-cli"
+            "package": "acme-cli",
+            "setup": [
+              {
+                "command": "{{bin}}",
+                "args": ["init", "--quiet"]
+              }
+            ]
           }
         },
         "windows": {
           "install": {
             "type": "winget",
-            "id": "Acme.Cli"
+            "id": "Acme.Cli",
+            "setup": [
+              {
+                "command": "{{bin}}",
+                "args": ["init", "--quiet"]
+              }
+            ]
           }
         }
       },
@@ -56,9 +68,9 @@
     {
       "id": "acme-agent",
       "name": "Acme Agent",
-      "summary": "Windows-only binary download with a checksum and post-install step.",
+      "summary": "Windows-only zip download with a checksum, binPath and setup step.",
       "category": "Developer Tools",
-      "tags": ["windows-only", "download", "zip"],
+      "tags": ["windows-only", "download", "zip", "binPath"],
       "homepage": "https://example.com/acme-agent",
       "icon": "icons/example.svg",
       "platforms": {
@@ -67,7 +79,8 @@
             "type": "download",
             "url": "https://example.com/downloads/acme-agent-{{arch}}.zip",
             "archive": "zip",
-            "binary": "acme-agent.exe",
+            "binary": "bin/acme-agent.exe",
+            "binPath": "{{binDir}}/acme-agent.exe",
             "checksum": "sha256:0000000000000000000000000000000000000000000000000000000000000000",
             "setup": [
               {
@@ -97,9 +110,9 @@
     {
       "id": "acme-daemon",
       "name": "Acme Daemon",
-      "summary": "macOS-only daemon shipped as a tar.gz archive.",
+      "summary": "macOS-only tar.gz download with a custom install path.",
       "category": "Daemons",
-      "tags": ["macos-only", "download", "tar.gz"],
+      "tags": ["macos-only", "download", "tar.gz", "binPath"],
       "homepage": "https://example.com/acme-daemon",
       "icon": "icons/example.svg",
       "platforms": {
@@ -108,7 +121,8 @@
             "type": "download",
             "url": "https://example.com/downloads/acme-daemon-{{arch}}.tar.gz",
             "archive": "tar.gz",
-            "binary": "bin/acme-daemon"
+            "binary": "bin/acme-daemon",
+            "binPath": "{{binDir}}/acme-daemon"
           }
         }
       },
@@ -135,37 +149,38 @@
       }
     },
     {
-      "id": "acme-viewer",
-      "name": "Acme Viewer",
-      "summary": "Manual install example that points at the vendor's download page.",
-      "category": "Desktop",
-      "tags": ["manual", "desktop"],
-      "homepage": "https://example.com/acme-viewer",
+      "id": "acme-node-tool",
+      "name": "Acme Node Tool",
+      "summary": "Global npm package installed on both platforms.",
+      "category": "Node",
+      "tags": ["npm", "node"],
+      "homepage": "https://example.com/acme-node-tool",
+      "icon": "icons/example.svg",
       "platforms": {
         "macos": {
           "install": {
-            "type": "manual",
-            "command": "Download Acme Viewer from https://example.com/acme-viewer/download"
+            "type": "npm",
+            "package": "@acme/node-tool"
           }
         },
         "windows": {
           "install": {
-            "type": "manual",
-            "command": "Download Acme Viewer from https://example.com/acme-viewer/download"
+            "type": "npm",
+            "package": "@acme/node-tool"
           }
         }
       },
       "detect": {
-        "command": "acme-viewer"
+        "command": "acme-node-tool"
       },
       "config": [],
       "service": {
-        "name": "Acme Viewer",
-        "description": "Local Acme Viewer preview server.",
+        "name": "Acme Node Tool",
+        "description": "Local Acme Node service.",
         "executable": "{{bin}}",
-        "arguments": ["preview"],
+        "arguments": ["serve"],
         "healthCheckType": "none",
-        "restartPolicy": "never"
+        "restartPolicy": "on_failure"
       }
     }
   ]

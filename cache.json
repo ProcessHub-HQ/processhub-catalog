@@ -76,12 +76,6 @@
           "type": "brew",
           "package": "valkey"
         }
-      },
-      "windows": {
-        "install": {
-          "type": "manual",
-          "command": "Valkey does not publish Windows builds; use WSL or Docker"
-        }
       }
     },
     "detect": {
@@ -135,12 +129,6 @@
         "install": {
           "type": "brew",
           "package": "memcached"
-        }
-      },
-      "windows": {
-        "install": {
-          "type": "manual",
-          "command": "Memcached has no official Windows build; use WSL or Docker"
         }
       }
     },

@@ -125,8 +125,8 @@
       "required": ["type"],
       "properties": {
         "type": {
-          "enum": ["brew", "winget", "choco", "manual", "download"],
-          "description": "brew = Homebrew, winget = Windows Package Manager, choco = Chocolatey (reserved), download = direct binary download, manual = instructions only."
+          "enum": ["brew", "winget", "npm", "download"],
+          "description": "brew = Homebrew, winget = Windows Package Manager, npm = global Node package, download = direct binary download."
         },
         "cask": {
           "type": "boolean",
@@ -158,6 +158,10 @@
         "binary": {
           "type": "string",
           "description": "Path of the executable inside the archive, or the command name to install."
+        },
+        "binPath": {
+          "type": "string",
+          "description": "Where the installed executable should live. Supports {{binDir}}, {{dataDir}}, {{os}}, {{arch}} and config tokens."
         },
         "checksum": {
           "type": "string",

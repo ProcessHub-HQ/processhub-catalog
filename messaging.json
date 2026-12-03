@@ -71,12 +71,6 @@
           "type": "brew",
           "package": "rabbitmq"
         }
-      },
-      "windows": {
-        "install": {
-          "type": "manual",
-          "command": "Install Erlang, then the RabbitMQ server for Windows"
-        }
       }
     },
     "detect": {
@@ -175,14 +169,14 @@
     "platforms": {
       "macos": {
         "install": {
-          "type": "manual",
-          "command": "Install Node.js, then run npm install -g @soketi/soketi"
+          "type": "npm",
+          "package": "@soketi/soketi"
         }
       },
       "windows": {
         "install": {
-          "type": "manual",
-          "command": "Install Node.js, then run npm install -g @soketi/soketi"
+          "type": "npm",
+          "package": "@soketi/soketi"
         }
       }
     },

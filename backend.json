@@ -13,8 +13,8 @@
     "platforms": {
       "macos": {
         "install": {
-          "type": "manual",
-          "command": "Download the macOS build from the PocketBase releases page"
+          "type": "brew",
+          "package": "pocketbase"
         }
       },
       "windows": {
