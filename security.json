@@ -1,0 +1,59 @@
+[
+  {
+    "id": "vault",
+    "name": "HashiCorp Vault",
+    "summary": "Secrets manager in dev mode, useful for testing auth and secret flows.",
+    "category": "Security",
+    "tags": [
+      "secrets",
+      "security",
+      "dev"
+    ],
+    "homepage": "https://developer.hashicorp.com/vault",
+    "icon": "https://cdn.simpleicons.org/vault",
+    "platforms": {
+      "macos": {
+        "install": {
+          "type": "brew",
+          "package": "hashicorp/tap/vault"
+        }
+      },
+      "windows": {
+        "install": {
+          "type": "winget",
+          "id": "Hashicorp.Vault"
+        }
+      }
+    },
+    "detect": {
+      "command": "vault",
+      "versionArgs": [
+        "--version"
+      ]
+    },
+    "config": [
+      {
+        "key": "port",
+        "label": "Port",
+        "type": "number",
+        "default": "8200"
+      }
+    ],
+    "service": {
+      "name": "Vault",
+      "description": "Vault dev server with root token \"root\".",
+      "executable": "{{bin}}",
+      "arguments": [
+        "server",
+        "-dev",
+        "-dev-root-token-id=root",
+        "-dev-listen-address=127.0.0.1:{{port}}"
+      ],
+      "healthCheckType": "http",
+      "healthTarget": "http://127.0.0.1:{{port}}/v1/sys/health",
+      "healthExpectedStatus": 200,
+      "healthStartPeriodMs": 3000,
+      "restartPolicy": "on_failure"
+    }
+  }
+]

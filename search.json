@@ -1,0 +1,123 @@
+[
+  {
+    "id": "meilisearch",
+    "name": "Meilisearch",
+    "summary": "Fast, typo-tolerant search engine with a local HTTP API.",
+    "category": "Search",
+    "tags": [
+      "search",
+      "api"
+    ],
+    "homepage": "https://www.meilisearch.com",
+    "platforms": {
+      "macos": {
+        "install": {
+          "type": "brew",
+          "package": "meilisearch"
+        }
+      },
+      "windows": {
+        "install": {
+          "type": "manual",
+          "command": "Download Meilisearch for Windows from the releases page"
+        }
+      }
+    },
+    "detect": {
+      "command": "meilisearch",
+      "versionArgs": [
+        "--version"
+      ]
+    },
+    "config": [
+      {
+        "key": "httpPort",
+        "label": "HTTP port",
+        "type": "number",
+        "default": "7700"
+      }
+    ],
+    "service": {
+      "name": "Meilisearch",
+      "description": "Local Meilisearch instance.",
+      "executable": "{{bin}}",
+      "arguments": [
+        "--db-path",
+        "{{dataDir}}",
+        "--http-addr",
+        "127.0.0.1:{{httpPort}}",
+        "--no-analytics"
+      ],
+      "healthCheckType": "http",
+      "healthTarget": "http://127.0.0.1:{{httpPort}}/health",
+      "healthExpectedStatus": 200,
+      "healthStartPeriodMs": 3000,
+      "restartPolicy": "on_failure"
+    },
+    "icon": "https://cdn.jsdelivr.net/gh/selfhst/icons/svg/meilisearch.svg"
+  },
+  {
+    "id": "typesense",
+    "name": "Typesense",
+    "summary": "Typo-tolerant search engine with an API key and web console.",
+    "category": "Search",
+    "tags": [
+      "search",
+      "api"
+    ],
+    "homepage": "https://typesense.org",
+    "platforms": {
+      "macos": {
+        "install": {
+          "type": "manual",
+          "command": "Download typesense-server for macOS from the releases page"
+        }
+      },
+      "windows": {
+        "install": {
+          "type": "manual",
+          "command": "Run typesense-server through WSL or Docker on Windows"
+        }
+      }
+    },
+    "detect": {
+      "command": "typesense-server",
+      "versionArgs": [
+        "--version"
+      ]
+    },
+    "config": [
+      {
+        "key": "httpPort",
+        "label": "HTTP port",
+        "type": "number",
+        "default": "8108"
+      },
+      {
+        "key": "apiKey",
+        "label": "API key",
+        "type": "text",
+        "default": "processhub-local"
+      }
+    ],
+    "service": {
+      "name": "Typesense",
+      "description": "Local Typesense instance.",
+      "executable": "{{bin}}",
+      "arguments": [
+        "--data-dir",
+        "{{dataDir}}",
+        "--api-key",
+        "{{apiKey}}",
+        "--api-port",
+        "{{httpPort}}"
+      ],
+      "healthCheckType": "http",
+      "healthTarget": "http://127.0.0.1:{{httpPort}}/health",
+      "healthExpectedStatus": 200,
+      "healthStartPeriodMs": 3000,
+      "restartPolicy": "on_failure"
+    },
+    "icon": "https://cdn.jsdelivr.net/gh/selfhst/icons/svg/typesense.svg"
+  }
+]

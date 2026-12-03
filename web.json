@@ -1,0 +1,67 @@
+[
+  {
+    "id": "caddy",
+    "name": "Caddy",
+    "summary": "Static file server with automatic TLS, useful for local previews.",
+    "category": "Web",
+    "tags": [
+      "web",
+      "http",
+      "static"
+    ],
+    "homepage": "https://caddyserver.com",
+    "platforms": {
+      "macos": {
+        "install": {
+          "type": "brew",
+          "package": "caddy"
+        }
+      },
+      "windows": {
+        "install": {
+          "type": "winget",
+          "id": "CaddyServer.Caddy"
+        }
+      }
+    },
+    "detect": {
+      "command": "caddy",
+      "versionArgs": [
+        "version"
+      ]
+    },
+    "config": [
+      {
+        "key": "port",
+        "label": "Port",
+        "type": "number",
+        "default": "8080"
+      },
+      {
+        "key": "root",
+        "label": "Directory to serve",
+        "type": "directory",
+        "default": "{{dataDir}}",
+        "hint": "Defaults to a ProcessHub-managed folder."
+      }
+    ],
+    "service": {
+      "name": "Caddy",
+      "description": "Local static file server.",
+      "executable": "{{bin}}",
+      "arguments": [
+        "file-server",
+        "--root",
+        "{{root}}",
+        "--listen",
+        "127.0.0.1:{{port}}"
+      ],
+      "healthCheckType": "http",
+      "healthTarget": "http://127.0.0.1:{{port}}/",
+      "healthExpectedStatus": 200,
+      "healthStartPeriodMs": 2000,
+      "restartPolicy": "on_failure"
+    },
+    "icon": "https://cdn.jsdelivr.net/gh/selfhst/icons/svg/caddy.svg"
+  }
+]

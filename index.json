@@ -1,0 +1,62 @@
+[
+  {
+    "id": "email",
+    "label": "Email",
+    "file": "email.json"
+  },
+  {
+    "id": "search",
+    "label": "Search",
+    "file": "search.json"
+  },
+  {
+    "id": "cache",
+    "label": "Cache",
+    "file": "cache.json"
+  },
+  {
+    "id": "database",
+    "label": "Database",
+    "file": "database.json"
+  },
+  {
+    "id": "storage",
+    "label": "Storage",
+    "file": "storage.json"
+  },
+  {
+    "id": "ai",
+    "label": "AI",
+    "file": "ai.json"
+  },
+  {
+    "id": "backend",
+    "label": "Backend",
+    "file": "backend.json"
+  },
+  {
+    "id": "messaging",
+    "label": "Messaging",
+    "file": "messaging.json"
+  },
+  {
+    "id": "payments",
+    "label": "Payments",
+    "file": "payments.json"
+  },
+  {
+    "id": "web",
+    "label": "Web",
+    "file": "web.json"
+  },
+  {
+    "id": "tunnel",
+    "label": "Tunnel",
+    "file": "tunnel.json"
+  },
+  {
+    "id": "security",
+    "label": "Security",
+    "file": "security.json"
+  }
+]

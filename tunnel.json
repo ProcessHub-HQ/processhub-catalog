@@ -1,0 +1,112 @@
+[
+  {
+    "id": "cloudflared",
+    "name": "Cloudflare Tunnel",
+    "summary": "Expose a local service through a public https:// URL.",
+    "category": "Tunnel",
+    "tags": [
+      "tunnel",
+      "https",
+      "cloudflare"
+    ],
+    "homepage": "https://developers.cloudflare.com/cloudflare-one/connections/connect-networks/",
+    "platforms": {
+      "macos": {
+        "install": {
+          "type": "brew",
+          "package": "cloudflared"
+        }
+      },
+      "windows": {
+        "install": {
+          "type": "winget",
+          "id": "Cloudflare.cloudflared"
+        }
+      }
+    },
+    "detect": {
+      "command": "cloudflared",
+      "versionArgs": [
+        "--version"
+      ]
+    },
+    "config": [
+      {
+        "key": "targetUrl",
+        "label": "Local URL",
+        "type": "text",
+        "default": "http://localhost:3000",
+        "hint": "Quick tunnels print the public URL in the service logs."
+      }
+    ],
+    "service": {
+      "name": "Cloudflare Tunnel",
+      "description": "Quick tunnel to a local URL.",
+      "executable": "{{bin}}",
+      "arguments": [
+        "tunnel",
+        "--url",
+        "{{targetUrl}}",
+        "--no-autoupdate"
+      ],
+      "healthCheckType": "none",
+      "restartPolicy": "on_failure"
+    },
+    "icon": "https://cdn.simpleicons.org/cloudflare"
+  },
+  {
+    "id": "ngrok",
+    "name": "ngrok",
+    "summary": "Public tunnel to a local port, with request inspection.",
+    "category": "Tunnel",
+    "tags": [
+      "tunnel",
+      "https",
+      "webhooks"
+    ],
+    "homepage": "https://ngrok.com",
+    "platforms": {
+      "macos": {
+        "install": {
+          "type": "brew",
+          "package": "ngrok/ngrok/ngrok",
+          "cask": true
+        }
+      },
+      "windows": {
+        "install": {
+          "type": "winget",
+          "id": "Ngrok.Ngrok"
+        }
+      }
+    },
+    "detect": {
+      "command": "ngrok",
+      "versionArgs": [
+        "--version"
+      ]
+    },
+    "config": [
+      {
+        "key": "port",
+        "label": "Local port",
+        "type": "number",
+        "default": "3000"
+      }
+    ],
+    "service": {
+      "name": "ngrok",
+      "description": "Public tunnel to a local port.",
+      "executable": "{{bin}}",
+      "arguments": [
+        "http",
+        "{{port}}",
+        "--log",
+        "stdout"
+      ],
+      "healthCheckType": "none",
+      "restartPolicy": "on_failure"
+    },
+    "icon": "https://cdn.simpleicons.org/ngrok"
+  }
+]

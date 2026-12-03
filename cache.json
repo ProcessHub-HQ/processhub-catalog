@@ -1,0 +1,184 @@
+[
+  {
+    "id": "redis",
+    "name": "Redis",
+    "summary": "In-memory key-value store, commonly used for caching and queues.",
+    "category": "Cache",
+    "tags": [
+      "cache",
+      "queue",
+      "data"
+    ],
+    "homepage": "https://redis.io",
+    "platforms": {
+      "macos": {
+        "install": {
+          "type": "brew",
+          "package": "redis"
+        }
+      },
+      "windows": {
+        "install": {
+          "type": "winget",
+          "id": "Redis.Redis"
+        }
+      }
+    },
+    "detect": {
+      "command": "redis-server",
+      "versionArgs": [
+        "--version"
+      ]
+    },
+    "config": [
+      {
+        "key": "port",
+        "label": "Port",
+        "type": "number",
+        "default": "6379"
+      }
+    ],
+    "service": {
+      "name": "Redis",
+      "description": "Local Redis instance.",
+      "executable": "{{bin}}",
+      "arguments": [
+        "--port",
+        "{{port}}",
+        "--dir",
+        "{{dataDir}}",
+        "--appendonly",
+        "no",
+        "--save",
+        ""
+      ],
+      "healthCheckType": "tcp",
+      "healthTarget": "{{port}}",
+      "healthStartPeriodMs": 2000,
+      "restartPolicy": "on_failure"
+    },
+    "icon": "https://cdn.jsdelivr.net/gh/selfhst/icons/svg/redis.svg"
+  },
+  {
+    "id": "valkey",
+    "name": "Valkey",
+    "summary": "Open-source Redis fork, drop-in compatible with existing clients.",
+    "category": "Cache",
+    "tags": [
+      "cache",
+      "queue",
+      "data"
+    ],
+    "homepage": "https://valkey.io",
+    "platforms": {
+      "macos": {
+        "install": {
+          "type": "brew",
+          "package": "valkey"
+        }
+      },
+      "windows": {
+        "install": {
+          "type": "manual",
+          "command": "Valkey does not publish Windows builds; use WSL or Docker"
+        }
+      }
+    },
+    "detect": {
+      "command": "valkey-server",
+      "versionArgs": [
+        "--version"
+      ]
+    },
+    "config": [
+      {
+        "key": "port",
+        "label": "Port",
+        "type": "number",
+        "default": "6379"
+      }
+    ],
+    "service": {
+      "name": "Valkey",
+      "description": "Local Valkey instance.",
+      "executable": "{{bin}}",
+      "arguments": [
+        "--port",
+        "{{port}}",
+        "--dir",
+        "{{dataDir}}",
+        "--appendonly",
+        "no",
+        "--save",
+        ""
+      ],
+      "healthCheckType": "tcp",
+      "healthTarget": "{{port}}",
+      "healthStartPeriodMs": 2000,
+      "restartPolicy": "on_failure"
+    },
+    "icon": "https://cdn.jsdelivr.net/gh/selfhst/icons/svg/valkey.svg"
+  },
+  {
+    "id": "memcached",
+    "name": "Memcached",
+    "summary": "In-memory key-value cache with a simple, predictable API.",
+    "category": "Cache",
+    "tags": [
+      "cache",
+      "memory"
+    ],
+    "homepage": "https://memcached.org",
+    "icon": "https://cdn.jsdelivr.net/gh/selfhst/icons/svg/memcached.svg",
+    "platforms": {
+      "macos": {
+        "install": {
+          "type": "brew",
+          "package": "memcached"
+        }
+      },
+      "windows": {
+        "install": {
+          "type": "manual",
+          "command": "Memcached has no official Windows build; use WSL or Docker"
+        }
+      }
+    },
+    "detect": {
+      "command": "memcached",
+      "versionArgs": [
+        "-h"
+      ]
+    },
+    "config": [
+      {
+        "key": "port",
+        "label": "Port",
+        "type": "number",
+        "default": "11211"
+      },
+      {
+        "key": "memoryMb",
+        "label": "Memory limit (MB)",
+        "type": "number",
+        "default": "64"
+      }
+    ],
+    "service": {
+      "name": "Memcached",
+      "description": "Local Memcached instance.",
+      "executable": "{{bin}}",
+      "arguments": [
+        "-p",
+        "{{port}}",
+        "-m",
+        "{{memoryMb}}",
+        "-vv"
+      ],
+      "healthCheckType": "tcp",
+      "healthTarget": "{{port}}",
+      "healthStartPeriodMs": 2000,
+      "restartPolicy": "on_failure"
+    }
+  }
+]

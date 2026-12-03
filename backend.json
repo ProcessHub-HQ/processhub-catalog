@@ -1,0 +1,60 @@
+[
+  {
+    "id": "pocketbase",
+    "name": "PocketBase",
+    "summary": "Single-file backend with SQLite, auth, and a admin dashboard.",
+    "category": "Backend",
+    "tags": [
+      "backend",
+      "sqlite",
+      "auth"
+    ],
+    "homepage": "https://pocketbase.io",
+    "platforms": {
+      "macos": {
+        "install": {
+          "type": "manual",
+          "command": "Download the macOS build from the PocketBase releases page"
+        }
+      },
+      "windows": {
+        "install": {
+          "type": "winget",
+          "id": "PocketBase.PocketBase"
+        }
+      }
+    },
+    "detect": {
+      "command": "pocketbase",
+      "versionArgs": [
+        "--version"
+      ]
+    },
+    "config": [
+      {
+        "key": "port",
+        "label": "HTTP port",
+        "type": "number",
+        "default": "8090"
+      }
+    ],
+    "service": {
+      "name": "PocketBase",
+      "description": "Local PocketBase backend and admin dashboard.",
+      "executable": "{{bin}}",
+      "arguments": [
+        "serve",
+        "--http",
+        "127.0.0.1:{{port}}",
+        "--dir",
+        "{{dataDir}}"
+      ],
+      "healthCheckType": "http",
+      "healthTarget": "http://127.0.0.1:{{port}}/api/health",
+      "healthExpectedStatus": 200,
+      "healthStartPeriodMs": 2000,
+      "restartPolicy": "on_failure"
+    },
+    "icon": "https://cdn.jsdelivr.net/gh/selfhst/icons/svg/pocketbase.svg"
+  }
+]

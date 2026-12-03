@@ -1,0 +1,55 @@
+[
+  {
+    "id": "stripe",
+    "name": "Stripe CLI",
+    "summary": "Forward Stripe webhooks to a local endpoint.",
+    "category": "Payments",
+    "tags": [
+      "stripe",
+      "webhooks",
+      "payments"
+    ],
+    "homepage": "https://docs.stripe.com/stripe-cli",
+    "platforms": {
+      "macos": {
+        "install": {
+          "type": "brew",
+          "package": "stripe-cli"
+        }
+      },
+      "windows": {
+        "install": {
+          "type": "winget",
+          "id": "Stripe.StripeCli"
+        }
+      }
+    },
+    "detect": {
+      "command": "stripe",
+      "versionArgs": [
+        "--version"
+      ]
+    },
+    "config": [
+      {
+        "key": "forwardTo",
+        "label": "Local webhook URL",
+        "type": "text",
+        "default": "http://localhost:3000/webhooks/stripe"
+      }
+    ],
+    "service": {
+      "name": "Stripe CLI",
+      "description": "Forward Stripe webhooks to a local endpoint.",
+      "executable": "{{bin}}",
+      "arguments": [
+        "listen",
+        "--forward-to",
+        "{{forwardTo}}"
+      ],
+      "healthCheckType": "none",
+      "restartPolicy": "on_failure"
+    },
+    "icon": "https://cdn.jsdelivr.net/gh/selfhst/icons/svg/stripe.svg"
+  }
+]

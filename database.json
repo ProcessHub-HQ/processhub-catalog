@@ -1,0 +1,60 @@
+[
+  {
+    "id": "mongodb",
+    "name": "MongoDB",
+    "summary": "Document database with a flexible schema and local mongod server.",
+    "category": "Database",
+    "tags": [
+      "database",
+      "nosql",
+      "document"
+    ],
+    "homepage": "https://www.mongodb.com",
+    "icon": "https://cdn.jsdelivr.net/gh/selfhst/icons/svg/mongodb.svg",
+    "platforms": {
+      "macos": {
+        "install": {
+          "type": "brew",
+          "package": "mongodb/brew/mongodb-community"
+        }
+      },
+      "windows": {
+        "install": {
+          "type": "winget",
+          "id": "MongoDB.Server"
+        }
+      }
+    },
+    "detect": {
+      "command": "mongod",
+      "versionArgs": [
+        "--version"
+      ]
+    },
+    "config": [
+      {
+        "key": "port",
+        "label": "Port",
+        "type": "number",
+        "default": "27017"
+      }
+    ],
+    "service": {
+      "name": "MongoDB",
+      "description": "Local MongoDB server.",
+      "executable": "{{bin}}",
+      "arguments": [
+        "--dbpath",
+        "{{dataDir}}",
+        "--bind_ip",
+        "127.0.0.1",
+        "--port",
+        "{{port}}"
+      ],
+      "healthCheckType": "tcp",
+      "healthTarget": "{{port}}",
+      "healthStartPeriodMs": 3000,
+      "restartPolicy": "on_failure"
+    }
+  }
+]

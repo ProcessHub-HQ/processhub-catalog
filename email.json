@@ -1,0 +1,130 @@
+[
+  {
+    "id": "mailpit",
+    "name": "Mailpit",
+    "summary": "SMTP testing server with a web inbox for catching local email.",
+    "category": "Email",
+    "tags": [
+      "smtp",
+      "email",
+      "testing"
+    ],
+    "homepage": "https://mailpit.axllent.org",
+    "platforms": {
+      "macos": {
+        "install": {
+          "type": "brew",
+          "package": "mailpit"
+        }
+      },
+      "windows": {
+        "install": {
+          "type": "winget",
+          "id": "axllent.Mailpit"
+        }
+      }
+    },
+    "detect": {
+      "command": "mailpit",
+      "versionArgs": [
+        "--version"
+      ]
+    },
+    "config": [
+      {
+        "key": "smtpPort",
+        "label": "SMTP port",
+        "type": "number",
+        "default": "1025"
+      },
+      {
+        "key": "httpPort",
+        "label": "Web UI port",
+        "type": "number",
+        "default": "8025"
+      }
+    ],
+    "service": {
+      "name": "Mailpit",
+      "description": "Local SMTP testing server with a web inbox.",
+      "executable": "{{bin}}",
+      "arguments": [
+        "--smtp",
+        "127.0.0.1:{{smtpPort}}",
+        "--listen",
+        "127.0.0.1:{{httpPort}}",
+        "--database",
+        "{{dataDir}}/mailpit.db"
+      ],
+      "healthCheckType": "http",
+      "healthTarget": "http://127.0.0.1:{{httpPort}}/livez",
+      "healthExpectedStatus": 200,
+      "healthStartPeriodMs": 3000,
+      "restartPolicy": "on_failure"
+    },
+    "icon": "https://cdn.jsdelivr.net/gh/selfhst/icons/svg/mailpit.svg"
+  },
+  {
+    "id": "mailhog",
+    "name": "MailHog",
+    "summary": "Email testing tool that captures outgoing mail and serves a web UI.",
+    "category": "Email",
+    "tags": [
+      "smtp",
+      "email",
+      "testing"
+    ],
+    "homepage": "https://github.com/mailhog/MailHog",
+    "platforms": {
+      "macos": {
+        "install": {
+          "type": "manual",
+          "command": "Download MailHog for macOS from the releases page"
+        }
+      },
+      "windows": {
+        "install": {
+          "type": "manual",
+          "command": "Download MailHog_windows_amd64.exe from the releases page"
+        }
+      }
+    },
+    "detect": {
+      "command": "MailHog",
+      "paths": [
+        "/opt/homebrew/bin/MailHog",
+        "/usr/local/bin/MailHog"
+      ]
+    },
+    "config": [
+      {
+        "key": "smtpPort",
+        "label": "SMTP port",
+        "type": "number",
+        "default": "1025"
+      },
+      {
+        "key": "httpPort",
+        "label": "Web UI port",
+        "type": "number",
+        "default": "8025"
+      }
+    ],
+    "service": {
+      "name": "MailHog",
+      "description": "Local email testing server with a web inbox.",
+      "executable": "{{bin}}",
+      "arguments": [
+        "-smtp-bind-addr",
+        "127.0.0.1:{{smtpPort}}",
+        "-api-bind-addr",
+        "127.0.0.1:{{httpPort}}"
+      ],
+      "healthCheckType": "http",
+      "healthTarget": "http://127.0.0.1:{{httpPort}}/",
+      "healthExpectedStatus": 200,
+      "healthStartPeriodMs": 3000,
+      "restartPolicy": "on_failure"
+    }
+  }
+]

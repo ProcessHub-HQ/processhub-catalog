@@ -1,0 +1,207 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://processhub.aakashhq.com/catalog/entry.schema.json",
+  "title": "ProcessHub catalogue entry",
+  "description": "One developer tool recipe. Category files contain an array of these entries.",
+  "type": "object",
+  "additionalProperties": false,
+  "required": [
+    "id",
+    "name",
+    "summary",
+    "category",
+    "platforms",
+    "detect",
+    "service"
+  ],
+  "properties": {
+    "id": {
+      "type": "string",
+      "pattern": "^[a-z0-9][a-z0-9-]*$",
+      "description": "Stable identifier, also used for the data directory and icon fallback."
+    },
+    "name": { "type": "string", "maxLength": 80 },
+    "summary": { "type": "string", "maxLength": 200 },
+    "category": { "type": "string" },
+    "tags": {
+      "type": "array",
+      "items": { "type": "string" },
+      "default": []
+    },
+    "homepage": { "type": "string", "format": "uri" },
+    "icon": {
+      "type": "string",
+      "format": "uri",
+      "description": "Remote product icon loaded by the app. Not bundled."
+    },
+    "platforms": {
+      "type": "object",
+      "minProperties": 1,
+      "additionalProperties": false,
+      "properties": {
+        "macos": { "$ref": "#/$defs/platform" },
+        "windows": { "$ref": "#/$defs/platform" },
+        "linux": { "$ref": "#/$defs/platform" }
+      }
+    },
+    "detect": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["command"],
+      "properties": {
+        "command": {
+          "type": "string",
+          "description": "Executable looked up on PATH and in known install directories."
+        },
+        "versionArgs": {
+          "type": "array",
+          "items": { "type": "string" },
+          "default": []
+        },
+        "paths": {
+          "type": "array",
+          "items": { "type": "string" },
+          "default": []
+        }
+      }
+    },
+    "config": {
+      "type": "array",
+      "items": { "$ref": "#/$defs/configField" },
+      "default": []
+    },
+    "service": {
+      "type": "object",
+      "description": "Base CreateService template. Supports {{bin}}, {{dataDir}} and {{<configKey>}} tokens.",
+      "required": ["name", "executable"],
+      "properties": {
+        "name": { "type": "string" },
+        "description": { "type": "string" },
+        "executable": { "type": "string" },
+        "arguments": { "type": "array", "items": { "type": "string" } },
+        "workingDirectory": { "type": ["string", "null"] },
+        "environment": {
+          "type": "array",
+          "items": {
+            "type": "object",
+            "required": ["key", "value"],
+            "properties": {
+              "key": { "type": "string" },
+              "value": { "type": "string" },
+              "isSecret": { "type": "boolean", "default": false }
+            }
+          }
+        },
+        "restartPolicy": {
+          "enum": ["never", "on_failure", "always"],
+          "default": "never"
+        },
+        "autoStart": { "type": "boolean", "default": false },
+        "healthCheckType": { "enum": ["none", "tcp", "http"], "default": "none" },
+        "healthTarget": { "type": ["string", "null"] },
+        "healthExpectedStatus": { "type": ["integer", "null"] },
+        "healthIntervalMs": { "type": "integer" },
+        "healthTimeoutMs": { "type": "integer" },
+        "healthStartPeriodMs": { "type": "integer" }
+      }
+    }
+  },
+  "$defs": {
+    "platform": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["install"],
+      "properties": {
+        "install": { "$ref": "#/$defs/install" },
+        "service": {
+          "type": "object",
+          "description": "Optional overrides merged over the base service template for this platform."
+        }
+      }
+    },
+    "install": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["type"],
+      "properties": {
+        "type": {
+          "enum": ["brew", "winget", "choco", "manual", "download"],
+          "description": "brew = Homebrew, winget = Windows Package Manager, choco = Chocolatey (reserved), download = direct binary download, manual = instructions only."
+        },
+        "cask": {
+          "type": "boolean",
+          "description": "Install a Homebrew cask instead of a formula.",
+          "default": false
+        },
+        "package": {
+          "type": "string",
+          "description": "Homebrew formula or cask, including taps such as mongodb/brew/mongodb-community."
+        },
+        "id": {
+          "type": "string",
+          "description": "winget package identifier."
+        },
+        "command": {
+          "type": "string",
+          "description": "Human-readable instruction for manual installs."
+        },
+        "url": {
+          "type": "string",
+          "format": "uri-template",
+          "description": "Direct download URL for type=download. Supports {{os}}, {{arch}}, {{bin}}, {{dataDir}} and config keys."
+        },
+        "archive": {
+          "enum": ["auto", "none", "gz", "tar.gz", "tgz", "zip"],
+          "default": "auto",
+          "description": "Archive format. Inferred from the URL when omitted."
+        },
+        "binary": {
+          "type": "string",
+          "description": "Path of the executable inside the archive, or the command name to install."
+        },
+        "checksum": {
+          "type": "string",
+          "description": "Optional sha256:<hex> checksum for the downloaded file."
+        },
+        "setup": {
+          "type": "array",
+          "description": "Commands run after the binary is installed.",
+          "items": { "$ref": "#/$defs/setupStep" },
+          "default": []
+        }
+      }
+    },
+    "setupStep": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["command"],
+      "properties": {
+        "command": {
+          "type": "string",
+          "description": "Executable to run. Use {{bin}} for the installed binary."
+        },
+        "args": {
+          "type": "array",
+          "items": { "type": "string" },
+          "default": []
+        }
+      }
+    },
+    "configField": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["key", "label", "type"],
+      "properties": {
+        "key": {
+          "type": "string",
+          "pattern": "^[a-zA-Z][a-zA-Z0-9]*$"
+        },
+        "label": { "type": "string" },
+        "type": { "enum": ["text", "number", "directory"] },
+        "default": { "type": ["string", "null"] },
+        "required": { "type": "boolean", "default": false },
+        "hint": { "type": ["string", "null"] }
+      }
+    }
+  }
+}

@@ -1,0 +1,264 @@
+[
+  {
+    "id": "mosquitto",
+    "name": "Eclipse Mosquitto",
+    "summary": "Lightweight MQTT broker for IoT and event testing.",
+    "category": "Messaging",
+    "tags": [
+      "mqtt",
+      "broker",
+      "iot"
+    ],
+    "homepage": "https://mosquitto.org",
+    "platforms": {
+      "macos": {
+        "install": {
+          "type": "brew",
+          "package": "mosquitto"
+        }
+      },
+      "windows": {
+        "install": {
+          "type": "winget",
+          "id": "EclipseFoundation.Mosquitto"
+        }
+      }
+    },
+    "detect": {
+      "command": "mosquitto",
+      "versionArgs": [
+        "--help"
+      ]
+    },
+    "config": [
+      {
+        "key": "port",
+        "label": "MQTT port",
+        "type": "number",
+        "default": "1883"
+      }
+    ],
+    "service": {
+      "name": "Mosquitto",
+      "description": "Local MQTT broker.",
+      "executable": "{{bin}}",
+      "arguments": [
+        "-p",
+        "{{port}}",
+        "-v"
+      ],
+      "healthCheckType": "tcp",
+      "healthTarget": "{{port}}",
+      "healthStartPeriodMs": 2000,
+      "restartPolicy": "on_failure"
+    },
+    "icon": "https://cdn.jsdelivr.net/gh/selfhst/icons/svg/mosquitto.svg"
+  },
+  {
+    "id": "rabbitmq",
+    "name": "RabbitMQ",
+    "summary": "AMQP message broker with a management plugin.",
+    "category": "Messaging",
+    "tags": [
+      "amqp",
+      "queue",
+      "broker"
+    ],
+    "homepage": "https://www.rabbitmq.com",
+    "platforms": {
+      "macos": {
+        "install": {
+          "type": "brew",
+          "package": "rabbitmq"
+        }
+      },
+      "windows": {
+        "install": {
+          "type": "manual",
+          "command": "Install Erlang, then the RabbitMQ server for Windows"
+        }
+      }
+    },
+    "detect": {
+      "command": "rabbitmq-server",
+      "paths": [
+        "/opt/homebrew/sbin/rabbitmq-server",
+        "/usr/local/sbin/rabbitmq-server"
+      ]
+    },
+    "config": [],
+    "service": {
+      "name": "RabbitMQ",
+      "description": "Local RabbitMQ broker on port 5672.",
+      "executable": "{{bin}}",
+      "arguments": [],
+      "healthCheckType": "tcp",
+      "healthTarget": "5672",
+      "healthStartPeriodMs": 5000,
+      "restartPolicy": "on_failure"
+    },
+    "icon": "https://cdn.jsdelivr.net/gh/selfhst/icons/svg/rabbitmq.svg"
+  },
+  {
+    "id": "nats",
+    "name": "NATS Server",
+    "summary": "Lightweight messaging server for pub/sub, queues, and request/reply.",
+    "category": "Messaging",
+    "tags": [
+      "messaging",
+      "pubsub",
+      "queue"
+    ],
+    "homepage": "https://nats.io",
+    "platforms": {
+      "macos": {
+        "install": {
+          "type": "brew",
+          "package": "nats-server"
+        }
+      },
+      "windows": {
+        "install": {
+          "type": "winget",
+          "id": "NATSAuthors.NATSServer"
+        }
+      }
+    },
+    "detect": {
+      "command": "nats-server",
+      "versionArgs": [
+        "--version"
+      ]
+    },
+    "config": [
+      {
+        "key": "port",
+        "label": "Client port",
+        "type": "number",
+        "default": "4222"
+      },
+      {
+        "key": "monitorPort",
+        "label": "Monitoring port",
+        "type": "number",
+        "default": "8222"
+      }
+    ],
+    "service": {
+      "name": "NATS Server",
+      "description": "Local NATS server.",
+      "executable": "{{bin}}",
+      "arguments": [
+        "-p",
+        "{{port}}",
+        "-m",
+        "127.0.0.1:{{monitorPort}}"
+      ],
+      "healthCheckType": "http",
+      "healthTarget": "http://127.0.0.1:{{monitorPort}}/healthz",
+      "healthExpectedStatus": 200,
+      "healthStartPeriodMs": 2000,
+      "restartPolicy": "on_failure"
+    }
+  },
+  {
+    "id": "soketi",
+    "name": "Soketi",
+    "summary": "Self-hosted Pusher-compatible WebSocket server for local realtime testing.",
+    "category": "Messaging",
+    "tags": [
+      "websocket",
+      "pusher",
+      "realtime"
+    ],
+    "homepage": "https://soketi.app",
+    "platforms": {
+      "macos": {
+        "install": {
+          "type": "manual",
+          "command": "Install Node.js, then run npm install -g @soketi/soketi"
+        }
+      },
+      "windows": {
+        "install": {
+          "type": "manual",
+          "command": "Install Node.js, then run npm install -g @soketi/soketi"
+        }
+      }
+    },
+    "detect": {
+      "command": "soketi",
+      "versionArgs": [
+        "--help"
+      ]
+    },
+    "config": [
+      {
+        "key": "port",
+        "label": "WebSocket port",
+        "type": "number",
+        "default": "6001"
+      },
+      {
+        "key": "metricsPort",
+        "label": "Metrics port",
+        "type": "number",
+        "default": "9601"
+      },
+      {
+        "key": "appId",
+        "label": "App ID",
+        "type": "text",
+        "default": "app-id"
+      },
+      {
+        "key": "appKey",
+        "label": "App key",
+        "type": "text",
+        "default": "app-key"
+      },
+      {
+        "key": "appSecret",
+        "label": "App secret",
+        "type": "text",
+        "default": "app-secret"
+      }
+    ],
+    "service": {
+      "name": "Soketi",
+      "description": "Local Pusher-compatible WebSocket server.",
+      "executable": "{{bin}}",
+      "arguments": [
+        "start"
+      ],
+      "environment": [
+        {
+          "key": "SOKETI_PORT",
+          "value": "{{port}}"
+        },
+        {
+          "key": "SOKETI_METRICS_SERVER_PORT",
+          "value": "{{metricsPort}}"
+        },
+        {
+          "key": "SOKETI_DEFAULT_APP_ID",
+          "value": "{{appId}}"
+        },
+        {
+          "key": "SOKETI_DEFAULT_APP_KEY",
+          "value": "{{appKey}}"
+        },
+        {
+          "key": "SOKETI_DEFAULT_APP_SECRET",
+          "value": "{{appSecret}}"
+        }
+      ],
+      "healthCheckType": "http",
+      "healthTarget": "http://127.0.0.1:{{port}}/",
+      "healthExpectedStatus": 200,
+      "healthStartPeriodMs": 3000,
+      "restartPolicy": "on_failure"
+    },
+    "icon": "https://soketi.app/android-icon-192x192.png"
+  }
+]

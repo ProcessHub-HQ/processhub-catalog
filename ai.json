@@ -1,0 +1,49 @@
+[
+  {
+    "id": "ollama",
+    "name": "Ollama",
+    "summary": "Run local language models behind an OpenAI-compatible API.",
+    "category": "AI",
+    "tags": [
+      "llm",
+      "ai",
+      "models"
+    ],
+    "homepage": "https://ollama.com",
+    "platforms": {
+      "macos": {
+        "install": {
+          "type": "brew",
+          "package": "ollama"
+        }
+      },
+      "windows": {
+        "install": {
+          "type": "winget",
+          "id": "Ollama.Ollama"
+        }
+      }
+    },
+    "detect": {
+      "command": "ollama",
+      "versionArgs": [
+        "--version"
+      ]
+    },
+    "config": [],
+    "service": {
+      "name": "Ollama",
+      "description": "Local model server on port 11434.",
+      "executable": "{{bin}}",
+      "arguments": [
+        "serve"
+      ],
+      "healthCheckType": "http",
+      "healthTarget": "http://127.0.0.1:11434/",
+      "healthExpectedStatus": 200,
+      "healthStartPeriodMs": 3000,
+      "restartPolicy": "on_failure"
+    },
+    "icon": "https://cdn.jsdelivr.net/gh/selfhst/icons/svg/ollama.svg"
+  }
+]

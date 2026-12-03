@@ -1,0 +1,78 @@
+[
+  {
+    "id": "minio",
+    "name": "MinIO",
+    "summary": "S3-compatible object storage with a web console.",
+    "category": "Storage",
+    "tags": [
+      "s3",
+      "storage",
+      "files"
+    ],
+    "homepage": "https://min.io",
+    "platforms": {
+      "macos": {
+        "install": {
+          "type": "brew",
+          "package": "minio/stable/minio"
+        }
+      },
+      "windows": {
+        "install": {
+          "type": "winget",
+          "id": "MinIO.Server"
+        }
+      }
+    },
+    "detect": {
+      "command": "minio",
+      "versionArgs": [
+        "--version"
+      ]
+    },
+    "config": [
+      {
+        "key": "apiPort",
+        "label": "S3 API port",
+        "type": "number",
+        "default": "9000"
+      },
+      {
+        "key": "consolePort",
+        "label": "Console port",
+        "type": "number",
+        "default": "9001"
+      }
+    ],
+    "service": {
+      "name": "MinIO",
+      "description": "Local S3-compatible object storage.",
+      "executable": "{{bin}}",
+      "arguments": [
+        "server",
+        "{{dataDir}}",
+        "--address",
+        "127.0.0.1:{{apiPort}}",
+        "--console-address",
+        "127.0.0.1:{{consolePort}}"
+      ],
+      "environment": [
+        {
+          "key": "MINIO_ROOT_USER",
+          "value": "processhub",
+          "isSecret": false
+        },
+        {
+          "key": "MINIO_ROOT_PASSWORD",
+          "value": "processhub",
+          "isSecret": false
+        }
+      ],
+      "healthCheckType": "tcp",
+      "healthTarget": "{{apiPort}}",
+      "healthStartPeriodMs": 3000,
+      "restartPolicy": "on_failure"
+    },
+    "icon": "https://cdn.jsdelivr.net/gh/selfhst/icons/svg/minio.svg"
+  }
+]

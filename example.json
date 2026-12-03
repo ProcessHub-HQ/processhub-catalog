@@ -1,0 +1,172 @@
+{
+  "name": "Example tools",
+  "entries": [
+    {
+      "id": "acme-cli",
+      "name": "Acme CLI",
+      "summary": "Cross-platform CLI installed with Homebrew or winget.",
+      "category": "Developer Tools",
+      "tags": ["cli", "brew", "winget"],
+      "homepage": "https://example.com/acme-cli",
+      "icon": "icons/example.svg",
+      "platforms": {
+        "macos": {
+          "install": {
+            "type": "brew",
+            "package": "acme-cli"
+          }
+        },
+        "windows": {
+          "install": {
+            "type": "winget",
+            "id": "Acme.Cli"
+          }
+        }
+      },
+      "detect": {
+        "command": "acme",
+        "versionArgs": ["--version"]
+      },
+      "config": [
+        {
+          "key": "port",
+          "label": "HTTP port",
+          "type": "number",
+          "default": "7070"
+        },
+        {
+          "key": "dataDir",
+          "label": "Data folder",
+          "type": "directory",
+          "default": "{{dataDir}}"
+        }
+      ],
+      "service": {
+        "name": "Acme CLI",
+        "description": "Local Acme developer service.",
+        "executable": "{{bin}}",
+        "arguments": ["serve", "--port", "{{port}}", "--data-dir", "{{dataDir}}"],
+        "healthCheckType": "http",
+        "healthTarget": "http://127.0.0.1:{{port}}/health",
+        "healthExpectedStatus": 200,
+        "healthStartPeriodMs": 2000,
+        "restartPolicy": "on_failure"
+      }
+    },
+    {
+      "id": "acme-agent",
+      "name": "Acme Agent",
+      "summary": "Windows-only binary download with a checksum and post-install step.",
+      "category": "Developer Tools",
+      "tags": ["windows-only", "download", "zip"],
+      "homepage": "https://example.com/acme-agent",
+      "icon": "icons/example.svg",
+      "platforms": {
+        "windows": {
+          "install": {
+            "type": "download",
+            "url": "https://example.com/downloads/acme-agent-{{arch}}.zip",
+            "archive": "zip",
+            "binary": "acme-agent.exe",
+            "checksum": "sha256:0000000000000000000000000000000000000000000000000000000000000000",
+            "setup": [
+              {
+                "command": "{{bin}}",
+                "args": ["install", "--quiet"]
+              }
+            ]
+          }
+        }
+      },
+      "detect": {
+        "command": "acme-agent"
+      },
+      "config": [],
+      "service": {
+        "name": "Acme Agent",
+        "description": "Windows-only Acme background agent.",
+        "executable": "{{bin}}",
+        "arguments": ["run"],
+        "healthCheckType": "tcp",
+        "healthTarget": "7711",
+        "healthStartPeriodMs": 2000,
+        "restartPolicy": "on_failure",
+        "autoStart": false
+      }
+    },
+    {
+      "id": "acme-daemon",
+      "name": "Acme Daemon",
+      "summary": "macOS-only daemon shipped as a tar.gz archive.",
+      "category": "Daemons",
+      "tags": ["macos-only", "download", "tar.gz"],
+      "homepage": "https://example.com/acme-daemon",
+      "icon": "icons/example.svg",
+      "platforms": {
+        "macos": {
+          "install": {
+            "type": "download",
+            "url": "https://example.com/downloads/acme-daemon-{{arch}}.tar.gz",
+            "archive": "tar.gz",
+            "binary": "bin/acme-daemon"
+          }
+        }
+      },
+      "detect": {
+        "command": "acme-daemon"
+      },
+      "config": [
+        {
+          "key": "port",
+          "label": "Port",
+          "type": "number",
+          "default": "7712"
+        }
+      ],
+      "service": {
+        "name": "Acme Daemon",
+        "description": "macOS-only Acme daemon.",
+        "executable": "{{bin}}",
+        "arguments": ["--port", "{{port}}"],
+        "healthCheckType": "tcp",
+        "healthTarget": "{{port}}",
+        "healthStartPeriodMs": 2000,
+        "restartPolicy": "on_failure"
+      }
+    },
+    {
+      "id": "acme-viewer",
+      "name": "Acme Viewer",
+      "summary": "Manual install example that points at the vendor's download page.",
+      "category": "Desktop",
+      "tags": ["manual", "desktop"],
+      "homepage": "https://example.com/acme-viewer",
+      "platforms": {
+        "macos": {
+          "install": {
+            "type": "manual",
+            "command": "Download Acme Viewer from https://example.com/acme-viewer/download"
+          }
+        },
+        "windows": {
+          "install": {
+            "type": "manual",
+            "command": "Download Acme Viewer from https://example.com/acme-viewer/download"
+          }
+        }
+      },
+      "detect": {
+        "command": "acme-viewer"
+      },
+      "config": [],
+      "service": {
+        "name": "Acme Viewer",
+        "description": "Local Acme Viewer preview server.",
+        "executable": "{{bin}}",
+        "arguments": ["preview"],
+        "healthCheckType": "none",
+        "restartPolicy": "never"
+      }
+    }
+  ]
+}
